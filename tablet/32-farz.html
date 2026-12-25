@@ -108,8 +108,11 @@ bdi.shortAr{display:inline-block;max-width:100%;vertical-align:baseline;font:nor
 @media print{.verses,.verse,.cite{display:none!important}article{break-inside:avoid}#s0 article{break-inside:avoid}bdi.shortAr{font-size:17pt}}
 #mic{display:flex;align-items:center;gap:5px}#mic[aria-pressed=true]{background:#f2b8a9;color:#17120e}
 #voiceStatus{font:15px/1.4 system-ui;max-width:920px;margin:6px auto 0}
-.speaking{outline:2px solid #48b48a;outline-offset:4px;border-radius:6px}
-::highlight(heard){color:#10221e;background:#e6c477}
+@media screen{
+ .voiceWord{cursor:pointer}
+ .voiceWord.speaking{background:#ffda79;color:#111913;box-shadow:0 0 0 .09em #ffda79;border-radius:.12em;text-decoration:underline;text-decoration-color:#825a00;text-underline-offset:.14em}
+ .voiceWord.seek{background:#9de3cb;color:#10221e;box-shadow:0 0 0 .08em #9de3cb;border-radius:.12em}
+}
 @media(max-width:840px){#mic span,#themeText,#editText{display:none}#mic,#theme,#editMode{padding:6px;min-width:34px}}
 @media(max-width:460px){nav{flex-wrap:wrap}nav #jump{min-width:calc(100% - 80px)}nav button{flex:1;justify-content:center}}
 @media print{.speaking{outline:none}}
@@ -320,70 +323,99 @@ function voiceMsg(text){
  voiceStatus.textContent=text;
  voiceStatus.hidden=!text;
 }
+let wordTimer,previousResult='',wrappers=[];
 function clearMark(){
- marked?.classList.remove('speaking');marked=null;
- window.CSS?.highlights?.delete('heard');
+ clearTimeout(wordTimer);
+ marked?.classList.remove('speaking','seek');marked=null;
+}
+function unwrapWords(){
+ for(const {text,parts} of wrappers){
+  if(parts[0]?.isConnected)parts[0].before(text);
+  for(const part of parts)part.remove();
+ }
+ wrappers=[];
 }
 function endVoice(message=''){
  clearTimeout(voiceTimer);
  const active=voice;voice=null;
  if(active)try{active.abort()}catch{}
- clearMark();voiceWords=[];voiceButton.setAttribute('aria-pressed','false');
+ clearMark();unwrapWords();voiceWords=[];voiceButton.setAttribute('aria-pressed','false');
  voiceButton.querySelector('span').textContent='Sesle';voiceMsg(message);
 }
 function cleanWord(w){
  return w.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[^a-z]/g,'');
 }
-function collectWords(start){
- clearMark();voiceWords=[];
- for(const node of document.querySelectorAll(voiceSelector)){
-  if(!node.getClientRects().length||node.closest('details:not([open])'))continue;
+function collectWords(){
+ clearMark();unwrapWords();voiceWords=[];previousResult='';
+ const targets=[...document.querySelectorAll(voiceSelector)].filter(node=>node.getClientRects().length&&!node.closest('details:not([open])'));
+ for(const node of targets){
   const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
-  let leaf;
-  while((leaf=walker.nextNode())){
-   if(leaf.parentElement.closest('[lang=ar]'))continue;
-   for(const m of leaf.data.matchAll(/[a-zA-ZâîûçşğöüıİÂÎÛÇŞĞÖÜ]+(?:[’'][a-zA-ZâîûçşğöüıİÂÎÛÇŞĞÖÜ]+)*/g)){
-    const word=cleanWord(m[0]);
-    if(word)voiceWords.push({word,node,leaf,offset:m.index,len:m[0].length});
+  let leaf;const leaves=[];
+  while((leaf=walker.nextNode()))if(!leaf.parentElement.closest('[lang=ar]'))leaves.push(leaf);
+  for(const text of leaves){
+   const parts=[];let pos=0;
+   for(const m of text.data.matchAll(/[a-zA-ZâîûçşğöüıİÂÎÛÇŞĞÖÜ]+(?:[’'][a-zA-ZâîûçşğöüıİÂÎÛÇŞĞÖÜ]+)*/g)){
+    const word=cleanWord(m[0]);if(!word)continue;
+    if(m.index>pos)parts.push(document.createTextNode(text.data.slice(pos,m.index)));
+    const token=document.createElement('span');
+    token.className='voiceWord';token.textContent=m[0];token.dataset.word=voiceWords.length;
+    voiceWords.push({word,node,token});parts.push(token);pos=m.index+m[0].length;
    }
+   if(!parts.length)continue;
+   if(pos<text.length)parts.push(document.createTextNode(text.data.slice(pos)));
+   wrappers.push({text,parts});text.replaceWith(...parts);
   }
  }
  const top=document.querySelector('header').getBoundingClientRect().bottom;
- cursor=Math.max(0,voiceWords.findIndex(t=>start?t.node===start:t.node.getBoundingClientRect().bottom>top+8));
- if(start){marked=start;marked.classList.add('speaking')}
+ const visible=voiceWords.findIndex(t=>t.token.getBoundingClientRect().bottom>top+6);
+ cursor=Math.max(0,visible);
+}
+function showWord(index,seek=false){
+ const token=voiceWords[index]?.token;
+ if(!token||!token.isConnected||!token.getClientRects().length)return;
+ clearMark();marked=token;token.classList.add(seek?'seek':'speaking');
+ if(seek)return;
+ const y=token.getBoundingClientRect().top;
+ const line=Math.max(document.querySelector('header').offsetHeight+52,innerHeight*.38);
+ if(y>line+45||y<line-75)window.scrollBy({top:y-line,behavior:'smooth'});
+}
+function seekWord(index){
+ clearMark();previousResult='';cursor=index;showWord(index,true);
 }
 function nearWord(a,b){
  return a===b||(a.length>5&&b.length>5&&a.slice(0,5)===b.slice(0,5));
 }
 function followVoice(text){
- const spoken=text.split(/\s+/).map(cleanWord).filter(Boolean).slice(-9);
- if(spoken.length<2)return;
- let best=-1,score=0;
+ const spoken=text.split(/\s+/).map(cleanWord).filter(Boolean).slice(-10);
+ if(!spoken.length||spoken.join(' ')===previousResult)return;
+ previousResult=spoken.join(' ');
+ let best=-1,score=-1,matched=[];
  for(let i=cursor;i<Math.min(voiceWords.length,cursor+115);i++){
   if(!nearWord(spoken.at(-1),voiceWords[i].word))continue;
-  let hits=1,j=i-1;
+  const path=[i];let j=i-1;
   for(let k=spoken.length-2;k>=0&&j>=0;k--){
-   if(nearWord(spoken[k],voiceWords[j].word)){hits++;j--}
-   else if(j>0&&nearWord(spoken[k],voiceWords[j-1].word)){hits++;j-=2}
-   else if(k>0&&nearWord(spoken[k-1],voiceWords[j].word)){hits++;k--;j--}
+   if(nearWord(spoken[k],voiceWords[j].word)){path.push(j--)}
+   else if(j>0&&nearWord(spoken[k],voiceWords[j-1].word)){path.push(j-1);j-=2}
+   else if(k>0&&nearWord(spoken[k-1],voiceWords[j].word)){path.push(j--);k--}
    else break;
   }
   const distance=i-cursor;
-  const needed=distance<12?2:distance<55?3:4;
-  const value=hits-distance*.012;
-  if(hits>=needed&&value>score){score=value;best=i}
+  const single=distance===0||(spoken.length===1&&distance<=6&&spoken[0].length>=5&&spoken[0]===voiceWords[i].word);
+  const needed=single?1:distance<12?2:distance<55?3:4;
+  const value=path.length-distance*.018;
+  if(path.length>=needed&&value>score){score=value;best=i;matched=path}
  }
  if(best<0)return;
+ // Only animate words matched by recognition, never estimate the next word from elapsed time.
+ const queue=matched.filter(i=>i>=cursor).slice(0,4).reverse();
  cursor=best+1;
- const t=voiceWords[best];
- if(!t.node.isConnected||!t.node.getClientRects().length){collectWords();return}
- clearMark();marked=t.node;marked.classList.add('speaking');
- const range=document.createRange();
- range.setStart(t.leaf,t.offset);range.setEnd(t.leaf,t.offset+t.len);
- if(window.CSS?.highlights&&window.Highlight)CSS.highlights.set('heard',new Highlight(range));
- const y=range.getBoundingClientRect().top;
- const line=Math.max(document.querySelector('header').offsetHeight+52,innerHeight*.38);
- if(y>line+32||y<line-75)window.scrollBy({top:y-line,behavior:'smooth'});
+ clearMark();
+ function next(){
+  if(!voice||!queue.length)return;
+  showWord(queue.shift());
+  if(queue.length)wordTimer=setTimeout(next,65);
+ }
+ next();
 }
 function beginVoice(){
  if(!SpeechAPI){endVoice('Bu tarayıcıda ses tanıma yok. Chrome’da aç veya ▶ ile otomatik kaydır.');return}
@@ -393,7 +425,7 @@ function beginVoice(){
  voiceMsg('Mikrofon izni bekleniyor…');voiceButton.setAttribute('aria-pressed','true');
  voiceButton.querySelector('span').textContent='Durdur';
  collectWords();
- rec.onstart=()=>{if(voice===rec)voiceMsg('Dinliyor · Türkçe takip · Başlamak istediğin paragrafa dokun.')};
+ rec.onstart=()=>{if(voice===rec)voiceMsg('Dinliyor · Başlamak istediğin kelimeye dokun. Okuduğun kelime sarı olur.')};
  rec.onresult=e=>{
   if(voice!==rec)return;
   restarts=0;
@@ -406,7 +438,7 @@ function beginVoice(){
   const errors={'network':'Ses tanıma bağlantısı kurulamadı. İnterneti kontrol et.','not-allowed':'Mikrofon kapalı. Tarayıcıdaki site izinlerinden mikrofonu aç.','service-not-allowed':'Tarayıcı ses tanımaya izin vermedi.','audio-capture':'Mikrofon kullanılamıyor. Başka bir uygulamanın kullanıp kullanmadığını kontrol et.'};
   endVoice(errors[e.error]||'Sesli takip durdu. Başlatmak için mikrofona dokun.');
  };
- const start=()=>{if(voice!==rec)return;try{rec.start()}catch{endVoice('Ses tanıma başlatılamadı. Tekrar dene.')}};
+ const start=()=>{if(voice!==rec)return;previousResult='';try{rec.start()}catch{endVoice('Ses tanıma başlatılamadı. Tekrar dene.')}};
  rec.onend=()=>{
   if(voice!==rec)return;
   if(++restarts>3){endVoice('Ses algılanmadı. Devam etmek için mikrofona dokun.');return}
@@ -417,8 +449,9 @@ function beginVoice(){
 voiceButton.onclick=()=>{if(voice)endVoice();else beginVoice()};
 document.querySelector('main').addEventListener('click',e=>{
  if(!voice||e.target.closest('button,input,a,label,summary'))return;
- const node=e.target.closest(voiceSelector);
- if(node)collectWords(node);
+ const token=e.target.closest('.voiceWord');
+ if(token)seekWord(Number(token.dataset.word));
+ else {const node=e.target.closest(voiceSelector);const index=voiceWords.findIndex(w=>w.node===node);if(index>=0)seekWord(index)}
 });
 for(const detail of verses)detail.addEventListener('toggle',()=>{if(voice)collectWords()});
 for(const id of ['jump','cue','ex'])el(id).addEventListener('change',()=>{if(voice)collectWords()});
