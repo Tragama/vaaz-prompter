@@ -342,16 +342,18 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 
 <template id="tpl-hesap-verme-bilinci"><h1>Hesap Verme Bilinci</h1>
 
-<p class="b">bizleri yoktan var eden hamd sea olsun</p>
-<p class="b">Bugün akıllı bir müslümanın ahirete hazırlğı nasıl olmalı ve Müslüman kıyamet günü nelerden hesaba çekilecek bu konular dahilinde sohbet edeceğiz inşallah</p>
-<p class="b">Rabbim bizleri dünya hayatında iken ahiret için azığını Salih ameller ile dolduran kullarından eylesin</p>
-<p class="b">Allah rasulu sav söylemiyle ahirette hesabı kolay olanlardan eylesin inşallah</p>
-
-<div class="sep"></div>
-
-<p class="b">Vaazıma</p>
+<p class="b">Bizleri yoktan var eden, türlü nimetlerle rızıklandıran, bir cuma günü daha şu camide omuz omuza buluşturan Rabbimize hamdolsun. Salât ve selâm, sevgili Peygamberimiz Hz. Muhammed’e, ailesine ve ashabına olsun.</p>
+<p class="b">Aziz kardeşlerim, cumamız mübarek olsun. Rabbim bu mübarek günün feyzinden, bereketinden hepimize nasip eylesin.</p>
+<p class="b">Cemaatim, hiç düşündük mü? Geçen cuma da bu camideydik. Belki yine aynı safta, aynı yerde oturuyorduk. Aradan bir hafta geçti. Bugün Rabbimiz bize bir defa daha ezanı işitmeyi, abdest alıp camiye gelmeyi, yan yana saf tutmayı nasip etti. Ne büyük bir nimet!</p>
+<p class="b">Efendimiz ﷺ, üzerine güneş doğan günlerin en hayırlısının cuma günü olduğunu bildiriyor. <span class="src">(Müslim, Cum‘a, 18)</span></p>
+<p class="b">Bir de bu günün içinde öyle bir vakit var ki Peygamberimiz, o vakte rastlayıp Allah’tan bir dilekte bulunan Müslümanın duasının kabul edileceğini müjdeliyor. <span class="src">(Buhârî, Cum‘a, 37)</span></p>
+<p class="b">Şimdi, kardeşlerim, şöyle bir düşünelim. Bize “İşte o vakit bu vakittir” dense, ellerimizi açıp Rabbimizden ilk ne isterdik?</p>
+<p class="b">Belki birimiz evladının adını anardı. Birimiz hastanede yatan annesine şifa isterdi. Birimiz de “Ya Rabbi, içimde bir sıkıntı var, senden başka kimseye söyleyemedim” derdi.</p>
+<p class="b">Gelin, o mübarek vakte rastlamayı ümit ederek birbirimiz için de dua edelim. Allah’ım, şu safta yanı başımızda oturan kardeşimizin gönlünden ne geçtiğini sen biliyorsun. Hastalarımıza şifa, dertlilerimize ferahlık, aramızdan ayrılanlara rahmet eyle. Bizleri de affına mazhar olan kullarından eyle. Âmin.</p>
+<p class="b">Kıymetli kardeşlerim, geçen cumadan bu cumaya bize bir hafta daha ömür verildi. Şimdi herkes kendi gönlüne bir sorsun. Bu bir hafta içinde Rabbimin huzuruna götürmekten sevinç duyacağım hangi iyiliği yaptım? Bir de henüz vaktim varken düzeltmek istediğim ne var?</p>
+<p class="b">İşte bugün sizlerle hesap verme bilincini konuşacağız. Gelin, önce Hadîd suresinin dördüncü ayetinin son bölümüne kulak verelim.</p>
 <p class="b ar">وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ</p>
-<p class="b q">“…hadid suresi (Nerede olsanız, O sizinle beraberdir. Allah, bütün yaptıklarınızı hakkıyla görendir.”</p>
+<p class="b q">“Nerede olsanız O sizinle beraberdir. Allah yaptıklarınızı görmektedir.” <span class="src">(Hadîd, 57/4, son bölüm)</span></p>
 <p class="b">Yaratan yarattıklarını hakkıyla görmekte, hakkıyla onlardan haberdar olmaktadır. Bize düşen bu bilinçle hareket etmektir.</p>
 <p class="b">- Allahın bizleri gördüğünü bilerek kulluk etmemiz gerekiyor cemaatim . Bizler onu görmesekte O bizleri mutlaka görüyor”</p>
 <div class="b vg"><div class="ar">وَهُوَ مَعَكُمْ</div><div class="vgm">“O sizinle beraberdir.”</div></div>
@@ -3524,6 +3526,10 @@ if(!SR){$('#qMicTr').hidden=true;$('#qMicAr').hidden=true;}
 /* başlat */
 applyS();renderList();show('lib');try{history.replaceState({v:'lib'},'');}catch(e){}
 if(location.hash==='#kuran')openQuran();
+if(location.hash==='#vaaz' && new URLSearchParams(location.search).get('ders')==='hesap-verme-bilinci' && scripts.some(function(x){return x.id==='hesap-verme-bilinci';})){
+  history.replaceState({v:'lib'},'',location.pathname+'#vaaz');
+  openFromLib('hesap-verme-bilinci');
+}
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 </script>
