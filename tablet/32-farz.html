@@ -1,4 +1,7 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#163f37"><meta name="apple-mobile-web-app-capable" content="yes"><title>32 Farz · Vaaz Defteri</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icon-192.png">
+<script>
+try { if(localStorage.getItem('vp-tablet-32-theme')==='dark') document.documentElement.classList.add('dark'); } catch {}
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#212e2a;font:var(--size,24px)/1.5 Georgia,serif}header{background:#163f37;color:#fff;position:sticky;top:0;z-index:2;padding:9px 12px}nav,.row{display:flex;align-items:center;gap:8px;max-width:920px;margin:auto}button,select,a,small,summary,.mark,h3,b,label{font:600 16px/1.3 system-ui,sans-serif}button,select,nav a{min-height:46px;border-radius:10px;border:1px solid #fff5;padding:9px 13px;background:#ffffff10;color:white;cursor:pointer}nav a{display:flex;align-items:center;text-decoration:none}select{flex:1;min-width:60px;max-width:100%}option{color:#132c27;background:white}
 main{max-width:880px;margin:auto;padding:20px 24px 80px}section,article{scroll-margin-top:88px}h1,h2{letter-spacing:-.025em;color:#163f37;line-height:1.15;margin:.35em 0}h1{font-size:1.82em}h2{font-size:1.52em}h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#174e40;font-size:1.08em;margin:0}h3 span{font-variant-numeric:tabular-nums;font-size:.68em;border:1px solid #92ada1;padding:5px 8px;border-radius:9px}p{margin:.55em 0}article{padding:1em 0;border-top:1px solid #cfcbbc;break-inside:avoid}section{padding-top:20px;margin-top:28px;border-top:3px solid #235949}section:first-child{margin:0;border:none;padding-top:0}.mark,small{color:#775324;letter-spacing:.05em}.mark{margin-top:10px}blockquote{background:#ede6d6;border-left:4px solid #a87839;margin:.6em 0 0;padding:.5em .85em;border-radius:0 10px 10px 0}b{display:block;color:#765426;margin-bottom:6px}summary{padding:12px 0;cursor:pointer}a{color:#155c4b}.row{margin:12px 0;flex-wrap:wrap}.row button,.row a{border:1px solid #aebdb4;color:#163f37;padding:10px;border-radius:9px;text-decoration:none}#go{color:white;background:#175748}.row label{display:flex;align-items:center;gap:7px;padding:8px 0}input{width:20px;height:20px;accent-color:#175748}.hide blockquote{display:none}.quiet article p{display:none}.quiet article{padding:.65em 0}.quiet h3{font-size:.96em}.quiet .mark{margin-top:5px}#progress{background:#f3c878;height:3px;position:absolute;left:0;bottom:0;width:0}#refs{font:16px/1.6 system-ui}#refs a{display:inline-block;margin-right:16px}body.run #go{background:#953e26}#stop{display:none}body.run #stop{display:block;position:fixed;right:16px;bottom:18px;background:#853d2b;z-index:3}
@@ -6,8 +9,29 @@ main{max-width:880px;margin:auto;padding:20px 24px 80px}section,article{scroll-m
 @page{size:A4;margin:16mm 17mm 16mm}
 @media print{body{background:white;color:#182f28;font-size:13pt;line-height:1.32;-webkit-print-color-adjust:exact}header,.row,#stop,.web{display:none!important}main{margin:0;padding:0;max-width:none}section{break-before:page;padding-top:8pt;margin:0}section:first-child{break-before:auto}article{padding:8pt 0}#s2 article{padding:4pt 0}#s2{font-size:12pt}#s2 p{margin:4pt 0}h3{font-size:14pt}.mark,b,small{font-size:10pt}.mark{margin-top:4px}blockquote{padding:6pt 10pt;margin-top:6pt}p{margin:5pt 0}#refs{font-size:10pt}h2{font-size:20pt}.quiet article p,.hide blockquote{display:block!important}}
 .cite{font:15px/1.45 system-ui;color:#665537;margin:14px 0 0}article strong{color:#165345} @media print{.cite{font-size:9pt}#s0 article{break-before:page;break-inside:auto;padding-top:12pt}#s0 #m1{break-before:auto}#s0 article p{font-size:14pt;line-height:1.4;margin:10pt 0}#s0 article p.cite{font-size:10pt}#s0 article blockquote{break-inside:avoid}}
+#theme{min-width:92px;display:flex;align-items:center;justify-content:center;gap:7px}
+#theme svg{width:21px;height:21px;flex:none}
+.dark #moon,html:not(.dark) #sun{display:none}
+@media(max-width:580px){#theme{min-width:42px}#themeText{display:none}}
+@media screen{
+ html.dark{color-scheme:dark;background:#101817}
+ .dark body{background:#101817;color:#f1eee5}
+ .dark header{background:#102e29}
+ .dark h1,.dark h2,.dark h3,.dark article strong,.dark main a{color:#99e6cb}
+ .dark .mark,.dark small,.dark b{color:#efc88b}
+ .dark blockquote{background:#242923;border-color:#c99755}
+ .dark .cite{color:#c2c9c1}
+ .dark article,.dark section,.dark hr{border-color:#455b54}
+ .dark .row button,.dark .row a{color:#f1eee5;border-color:#718d84}
+ .dark input{accent-color:#81dac0}
+ .dark option{color:#eff7f3;background:#17352f}
+}
 </style></head><body>
-<header><nav><a href="./#kisa">Dersler</a><select aria-label="Bölüme git" id="jump"><option value="giris">32 farz · Giriş</option><option value="s0">1 · İmanın 6 şartı</option><option value="s1">2 · İslam’ın 5 şartı</option><option value="s2">3 · Abdestin 4 farzı</option><option value="s3">4 · Guslün 3 farzı</option><option value="s4">5 · Teyemmümün 2 farzı</option><option value="s5">6 · Namazın dışındaki 6 şart</option><option value="s6">7 · Namazın içindeki 6 farz</option><option value="dua">Kapanış ve dua</option></select><button aria-label="Akışı başlat veya durdur" id="runTop">▶</button><button id="minus" aria-label="Yazıyı küçült">A−</button><button id="plus" aria-label="Yazıyı büyüt">A+</button></nav><div id="progress"></div></header>
+<header><nav><a href="./#kisa">Dersler</a><select aria-label="Bölüme git" id="jump"><option value="giris">32 farz · Giriş</option><option value="s0">1 · İmanın 6 şartı</option><option value="s1">2 · İslam’ın 5 şartı</option><option value="s2">3 · Abdestin 4 farzı</option><option value="s3">4 · Guslün 3 farzı</option><option value="s4">5 · Teyemmümün 2 farzı</option><option value="s5">6 · Namazın dışındaki 6 şart</option><option value="s6">7 · Namazın içindeki 6 farz</option><option value="dua">Kapanış ve dua</option></select><button aria-label="Akışı başlat veya durdur" id="runTop">▶</button><button id="minus" aria-label="Yazıyı küçült">A−</button><button id="plus" aria-label="Yazıyı büyüt">A+</button><button type="button" id="theme" aria-label="Koyu temaya geç">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path id="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+<g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg><span id="themeText">Koyu</span></button></nav><div id="progress"></div></header>
 <main><section id="giris"><small>VAAZ DEFTERİ &nbsp; / &nbsp; HANEFÎ İLMİHALİ</small><h1>32 farzı hayatımızda nasıl görürüz?</h1>
 <div class="row"><button id="go">▶ Akıt</button><button id="speed">1×</button><a href="32-farz.pdf?v=4">PDF indir</a><label><input id="ex" type="checkbox" checked>Örnekler</label><label><input id="cue" type="checkbox">Sadece ipuçları</label></div>
 <div class="mark">AÇILIŞ &nbsp; · &nbsp; Soruyu sor, birkaç saniye bekle.</div>
@@ -29,6 +53,19 @@ main{max-width:880px;margin:auto;padding:20px 24px 80px}section,article{scroll-m
 <div class="row"><a href="#giris">Başa dön ↑</a><a href="./#kisa">Diğer dersler</a></div></section></main><button id="stop">Ⅱ Duraklat</button>
 <script>
 const el=id=>document.getElementById(id),body=document.body,sections=[...document.querySelectorAll('section')];
+function syncTheme(){
+ const dark=document.documentElement.classList.contains('dark');
+ const label=dark?'Açık':'Koyu';
+ el('themeText').textContent=label;
+ el('theme').setAttribute('aria-label',label+' temaya geç');
+ document.querySelector('meta[name="theme-color"]').content=dark?'#102e29':'#163f37';
+}
+syncTheme();
+el('theme').onclick=()=>{
+ const dark=document.documentElement.classList.toggle('dark');
+ syncTheme();
+ try{localStorage.setItem('vp-tablet-32-theme',dark?'dark':'light')}catch{}
+};
 let size=parseFloat(getComputedStyle(body).fontSize),running=false,frame,prev,y,speed=1;
 function stop(){running=false;cancelAnimationFrame(frame);body.classList.remove('run');el('runTop').textContent='▶';el('go').textContent='▶ Akıt'}
 function step(t){if(!running)return;y+=Math.min(t-prev,70)*speed*size*.00062;prev=t;scrollTo(0,y);if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)stop();else frame=requestAnimationFrame(step)}
