@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#163f37"><meta name="apple-mobile-web-app-capable" content="yes"><title>32 Farz · Vaaz Defteri</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icon-192.png">
 <script>
-try { if(localStorage.getItem('vp-tablet-32-theme')==='dark') document.documentElement.classList.add('dark'); } catch {}
+try { if(localStorage.getItem('vp-tablet-32-theme')!=='light') document.documentElement.classList.add('dark'); } catch {}
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#212e2a;font:var(--size,24px)/1.5 Georgia,serif}header{background:#163f37;color:#fff;position:sticky;top:0;z-index:2;padding:9px 12px}nav,.row{display:flex;align-items:center;gap:8px;max-width:920px;margin:auto}button,select,a,small,summary,.mark,h3,b,label{font:600 16px/1.3 system-ui,sans-serif}button,select,nav a{min-height:46px;border-radius:10px;border:1px solid #fff5;padding:9px 13px;background:#ffffff10;color:white;cursor:pointer}nav a{display:flex;align-items:center;text-decoration:none}select{flex:1;min-width:60px;max-width:100%}option{color:#132c27;background:white}
@@ -13,30 +13,76 @@ main{max-width:880px;margin:auto;padding:20px 24px 80px}section,article{scroll-m
 #theme svg{width:21px;height:21px;flex:none}
 .dark #moon,html:not(.dark) #sun{display:none}
 @media(max-width:580px){#theme{min-width:42px}#themeText{display:none}}
+#editMode{display:flex;gap:6px;align-items:center;justify-content:center}
+#editMode svg{width:20px;height:20px}
+#editMode[aria-pressed=true]{background:#3fae7c;color:#06130d}
+#editBar{max-width:920px;margin:6px auto 0;display:flex;gap:10px;align-items:center;font:15px system-ui}
+#editBar span{flex:1}#editBar button{font-size:14px;min-height:38px}
+#editBar[hidden],.omitted{display:none!important}
+body.editing .piece{cursor:pointer;outline:1px dashed #8888;outline-offset:3px;border-radius:5px}
+body.editing .piece:focus,body.editing .piece:hover{outline:2px solid #3fae7c}
+body.editing .omitted{display:block!important;opacity:.75;text-decoration:line-through}
+body.editing .omitted:before{content:'Gizlendi · ';font:600 16px system-ui}
+body.editing article,body.editing section{scroll-margin-top:150px}
+.personal,.revised{white-space:pre-wrap;overflow-wrap:anywhere}
+.personal{padding:.55em .8em;background:#f3e3d6;border-left:3px solid #a04c36;color:#7a3929;margin:12px 0}
+.personal:before{content:'NOTUM';display:block;font:700 14px system-ui;letter-spacing:.08em;margin-bottom:5px}
+#paper{width:min(680px,94vw);border:1px solid #73847d;border-radius:18px;padding:20px;background:#f6f2e9;color:#183f35;font:17px system-ui;max-height:88dvh;overflow:auto}
+#paper::backdrop{background:#0009}
+#paper label{display:block;margin:14px 0 6px}
+#paper textarea{display:block;resize:vertical;width:100%;border:1px solid #82938a;background:#fff;color:#182b25;padding:12px;border-radius:10px;font:20px/1.45 system-ui}
+#paper button{color:inherit;border-color:#879c90}
+#paper .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#paper #saveEdit{background:#3fae7c;color:#06130d;margin-left:auto}
+#paper #removeEdit{color:#a13223}
+#paper .help{font-size:15px;margin:.5em 0}
+#paper #message{font-size:16px;font-weight:600}
+@media(max-width:680px){#editText,#themeText{display:none}#editMode,#theme{min-width:38px;padding:6px}nav{gap:3px}nav select{min-width:38px;padding-inline:3px}nav button,nav a{padding-inline:5px}#editBar{font-size:13px}#paper{padding:12px}}
 @media screen{
- html.dark{color-scheme:dark;background:#101817}
- .dark body{background:#101817;color:#f1eee5}
- .dark header{background:#102e29}
- .dark h1,.dark h2,.dark h3,.dark article strong,.dark main a{color:#99e6cb}
- .dark .mark,.dark small,.dark b{color:#efc88b}
- .dark blockquote{background:#242923;border-color:#c99755}
- .dark .cite{color:#c2c9c1}
- .dark article,.dark section,.dark hr{border-color:#455b54}
- .dark .row button,.dark .row a{color:#f1eee5;border-color:#718d84}
- .dark input{accent-color:#81dac0}
- .dark option{color:#eff7f3;background:#17352f}
+ html.dark{color-scheme:dark;background:#0b0e0d}
+ .dark body{background:#0b0e0d;color:#f1eee6;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.58}
+ .dark header{background:#101513;border-bottom:1px solid #26302c}
+ .dark h1,.dark h2,.dark h3 span{color:#e6c477}
+ .dark h3,.dark article strong{color:#f1eee6}
+ .dark .mark,.dark small,.dark b,.dark .personal{color:#f2b8a9}
+ .dark blockquote{background:#141917;color:#cfe6da;border-color:#f4907c}
+ .dark .personal{background:rgba(244,144,124,.075);border-color:#f4907c}
+ .dark .cite{color:#afbbb4}
+ .dark article,.dark section,.dark hr,.dark h3 span{border-color:#34403b}
+ .dark .row button,.dark .row a,.dark nav button,.dark nav a,.dark select,.dark #paper{color:#f1eee6;background:#141917;border-color:#394641}
+ .dark a{color:#9fd0e8}
+ .dark #go,.dark #editMode[aria-pressed=true]{background:#3fae7c;color:#06130d}
+ .dark body.run #go{background:#f4907c;color:#16100f}
+ .dark input{accent-color:#3fae7c}
+ .dark option,.dark #paper textarea{color:#f1eee6;background:#1b2220}
+ .dark #paper #removeEdit{color:#f4907c}
+ .dark #progress{background:#3fae7c}
 }
+@media print{#paper,.personal,.omitted{display:none!important}#giris p{font-size:12pt;line-height:1.32}#giris h1{font-size:21pt}}
 </style></head><body>
 <header><nav><a href="./#kisa">Dersler</a><select aria-label="Bölüme git" id="jump"><option value="giris">32 farz · Giriş</option><option value="s0">1 · İmanın 6 şartı</option><option value="s1">2 · İslam’ın 5 şartı</option><option value="s2">3 · Abdestin 4 farzı</option><option value="s3">4 · Guslün 3 farzı</option><option value="s4">5 · Teyemmümün 2 farzı</option><option value="s5">6 · Namazın dışındaki 6 şart</option><option value="s6">7 · Namazın içindeki 6 farz</option><option value="dua">Kapanış ve dua</option></select><button aria-label="Akışı başlat veya durdur" id="runTop">▶</button><button id="minus" aria-label="Yazıyı küçült">A−</button><button id="plus" aria-label="Yazıyı büyüt">A+</button><button type="button" id="theme" aria-label="Koyu temaya geç">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path id="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
 <g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg><span id="themeText">Koyu</span></button></nav><div id="progress"></div></header>
+</svg><span id="themeText">Koyu</span></button><button id="editMode" aria-label="Düzenle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 15 16.5 2.5a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1Z"/></svg><span id="editText">Düzenle</span></button></nav>
+<div id="editBar" hidden><span id="editHelp" role="status">Yazmak, not eklemek veya silmek için metne dokun.</span><button id="undoEdit" disabled>Geri al</button><button id="finishEdit">Bitti</button></div><div id="progress"></div></header>
+<dialog id="paper" aria-labelledby="editTitle"><strong id="editTitle">Metni düzenle</strong>
+<div class="help">Değişiklikler yalnızca bu tarayıcıda saklanır. Ortak vaaz ve PDF değişmez.</div>
+<label for="words">Vaaz metni</label><textarea id="words" rows="4"></textarea>
+<label for="personalNote">Kendi notum</label><textarea id="personalNote" rows="2" placeholder="Buraya örnek veya hatırlatma yaz…"></textarea>
+<div id="message" role="status"></div><div class="actions"><button id="removeEdit">Sil</button><button id="restoreEdit">Aslına dön</button><button id="cancelEdit">Vazgeç</button><button id="saveEdit">Kaydet</button></div></dialog>
 <main><section id="giris"><small>VAAZ DEFTERİ &nbsp; / &nbsp; HANEFÎ İLMİHALİ</small><h1>32 farzı hayatımızda nasıl görürüz?</h1>
-<div class="row"><button id="go">▶ Akıt</button><button id="speed">1×</button><a href="32-farz.pdf?v=4">PDF indir</a><label><input id="ex" type="checkbox" checked>Örnekler</label><label><input id="cue" type="checkbox">Sadece ipuçları</label></div>
-<div class="mark">AÇILIŞ &nbsp; · &nbsp; Soruyu sor, birkaç saniye bekle.</div>
-<p>Hamd âlemlerin Rabbi olan Allah’a, salât ve selâm Peygamberimiz Hz. Muhammed’e, ailesine ve ashabına olsun.</p>
-<p>Kıymetli kardeşlerim, size bir soru sorayım. Bakkaldan çıktınız, cebinizde yüz lira fazla para var. Bakkal yanlış vermiş. Kimse de fark etmemiş. Şimdi sizi o dükkâna geri döndürecek olan nedir?</p>
+<div class="row"><button id="go">▶ Akıt</button><button id="speed">1×</button><a href="32-farz.pdf?v=6">PDF indir</a><label><input id="ex" type="checkbox" checked>Örnekler</label><label><input id="cue" type="checkbox">Sadece ipuçları</label></div>
+<div class="mark">CUMA DUASI &nbsp; · &nbsp; Cumanın fazileti</div>
+<p>Bizleri bir cuma günü daha bu camide buluşturan Allah’a hamdolsun. Salât ve selâm, sevgili Peygamberimiz Hz. Muhammed’e, ailesine ve ashabına olsun.</p>
+<p>Aziz kardeşlerim, cumamız mübarek olsun. Allah’ım, evlerimize huzur, sofralarımıza bereket, gönüllerimize ferahlık ver. Bugün aramızda olmayı çok istediği hâlde hastalığı sebebiyle gelemeyen kardeşlerimize şifa, bir zamanlar şu saflarda yanımızda namaz kılan merhum büyüklerimize rahmet eyle. Âmin.</p>
+<p>Efendimiz ﷺ, üzerine güneş doğan günlerin en hayırlısının cuma olduğunu bildiriyor. Bir de bu günün içinde, kulun duasının kabul edildiği bir vakit bulunduğunu müjdeliyor.</p>
+<p>Şöyle bir düşünelim cemaatim. Şu anda yanınızda oturan kardeşinizin belki adını bile bilmiyorsunuz. Gelin, o mübarek vakte rastlamayı ümit ederek bir de onun için dua edelim.</p>
+<p>Ya Rabbi, yanı başımda oturan kardeşimin içinden geçeni sen bilirsin. Kimseye açamadığı bir derdi varsa dermanını ver. Onun da benim de kusurlarımızı bağışla. Evlatlarımızı imandan, gönüllerimizi Kur’an’dan ayırma. Âmin.</p>
+<p class="cite">Müslim, Cum‘a, 18 · Buhârî, Cum‘a, 37</p>
+<p>Bir cuma daha nasip oldu bize. Peki, geçen cumadan bu cumaya hangi iyiliği yaptık? Bazen insanın imanını gösteren bir iyilik, yolda attığı birkaç adımdır. Nasıl mı?</p>
+<div class="mark">İLK ÖRNEK &nbsp; · &nbsp; Soruyu sor, birkaç saniye bekle.</div>
+<p>Diyelim ki bakkaldan çıktınız. Bir baktınız, bakkal size yüz lira fazla para üstü vermiş. Kimse de fark etmemiş. Şimdi sizi o dükkâna geri döndürecek olan nedir?</p>
 <p>Bu soruyu aklımızın bir köşesinde tutalım. Bir de çocukluğumuza gidelim. Hocamız “İmanın şartı kaç?” deyince hep bir ağızdan “Altı!” derdik. Peki çocuğumuz bugün bize “Baba, Allah’a inanmak senin hayatında neyi değiştirdi?” dese, ona hangi hatıramızı anlatırız?</p>
 <p>Bugün otuz iki farzı bu soruyla hatırlayalım. Otuz iki sayısı, dinimizin temel bilgilerinden bir kısmını kolay öğrenmek için kullandığımız bir tasniftir. Elbette Rabbimizin bize emrettiği daha pek çok sorumluluk var.</p>
 <blockquote><b>AKIŞ &nbsp; · &nbsp; Birlikte sayalım</b>İman 6 · İslam 5 · Abdest 4 · Gusül 3 · Teyemmüm 2. Buraya kadar 20. Namazın dışından 6, içinden 6 daha. Toplam 32.</blockquote></section><section id="s0"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 1 — 7</small><h2>İmanın 6 şartı</h2><p>Bir insanın neye inandığını bazen kimsenin görmediği bir anda verdiği karardan anlarız. Gelin önce o kararı veren kalbe bakalım.</p><article id="m1"><h3><span>01</span>Allah’a iman</h3><div class="mark">↳ İhlâs · Samed · Düşen yaprak · Para üstü</div><p>Kardeşlerim, küçük bir çocuk bize “Allah’a inanıyorum, peki Allah’ı nasıl tanıyacağım?” diye sorsa nereden başlarız? Gelin hepimizin ezbere bildiği İhlâs suresinden başlayalım.</p><p>Surenin başında Rabbimizin bir olduğunu söyleriz. İkinci ayette bir isim var. <strong>Samed.</strong> Hepimiz O’na muhtacız, O ise hiçbir şeye muhtaç değildir. Doğmamış, doğurmamıştır. Hiçbir varlık O’nun dengi değildir. Biz buna tevhid diyoruz. Bizi yaratan, yaşatan, rızık veren Allah’tır. Kulluğumuzu yalnız O’na yaparız.</p><p>Bir de Allah’ın güzel isimlerini düşünelim. <strong>Alîm</strong> her şeyi bilen, <strong>Semî‘</strong> her şeyi işiten, <strong>Basîr</strong> her şeyi görendir. Bunları bir anneye sorsak belki bize şöyle anlatır. “Gece yavrumun başında herkes uyurken ettiğim duayı Rabbim işitti.”</p><p>En‘âm suresinin 59. ayetinde bir yapraktan söz edilir. Bir orman düşünün. Gece olmuş. Dalından tek bir yaprak kopup yere düşüyor. O yaprağın düştüğünü Allah bilir. O hâlde kimsenin duymadığı duamız, kimsenin görmediği iyiliğimiz O’na gizli kalır mı?</p><blockquote><b>ÖRNEK</b>Bakkaldan çıktınız. Bir baktınız ki yüz lira fazla para üstü vermiş. Bakkal fark etmedi. Arkanızdan da seslenen yok. Sizi geri döndüren nedir? İşte insan o birkaç adımda “Rabbim beni görüyor” sözünü hayatıyla anlatır.</blockquote><p class="cite">İhlâs 112/1–4 · Fâtiha 1/5 · En‘âm 6/59 · Şûrâ 42/11</p></article><article id="m2"><h3><span>02</span>Meleklere iman</h3><div class="mark">↳ Vahiy · Rızık · Sûr · Can · Bir kardeşine dua</div><p>Melekler, Allah’ın nurdan yarattığı ve emirlerine itaat eden kullarıdır. Sayıları dörtle sınırlı değildir. Çocukluğumuzdan beri adını duyduğumuz dört büyük meleği vazifeleriyle hatırlayalım.</p><p><strong>Cebrâil.</strong> Allah’ın vahyini peygamberlere ulaştırır. Bakara suresinin 97. ayeti, Kur’an’ı Allah’ın izniyle Peygamberimizin kalbine Cebrâil’in indirdiğini bildirir. Bugün namazda okuyacağımız Fâtiha’nın bize nasıl ulaştığını düşünelim.</p><p><strong>Mîkâil.</strong> Kur’an’da Cebrâil ile birlikte adı anılır. İslam âlimleri, Allah’ın emriyle yağmurun yağması, bitkilerin gelişmesi gibi rızıkla ilgili tabiat hadiselerinde görev aldığını anlatırlar. Rızkı veren Allah’tır, melek O’nun emrini yerine getirir.</p><p><strong>İsrâfil.</strong> Sûra üflemekle görevlidir. Zümer suresinin 68. ayetinde sûra üflendiğinde Allah’ın diledikleri dışında göklerde ve yerde bulunanların öleceği, tekrar üflendiğinde ise insanların ayağa kalkacağı anlatılır.</p><p><strong>Azrâil.</strong> Eceli gelenlerin canını Allah’ın emriyle alan melektir. İlginç bir ayrıntı var. Secde suresinin 11. ayetinde bu melekten ismiyle değil, göreviyle söz edilir. Melekü’l-mevt, yani ölüm meleği.</p><p>Peki, biz bir kardeşimiz için dua ederken bize kim dua ediyor?</p><blockquote><b>ÖRNEK</b>Hastanede yatan bir arkadaşımız var. Evimizde, onun haberi olmadan “Allah’ım, kardeşime şifa ver” diyoruz. Peygamberimizin bildirdiğine göre görevli melek de duamıza âmin deyip bizim için aynı güzelliği diliyor. Düşünün, biz onun adını anıyoruz, bir melek de bizim için dua ediyor. Bugün kimin adını analım?</blockquote><p class="cite">Bakara 2/97–98 · Tahrîm 66/6 · Zümer 39/68 · Secde 32/11 · Müslim, Zühd, 60 ve Zikir, 87–88 · TDV, Mîkâil</p></article><article id="m3"><h3><span>03</span>Kitaplara iman</h3><div class="mark">↳ Dört kitap · Suhuf · Miras masası</div><p>Allah’ın gönderdiği bütün ilahî kitapların hak olduğuna inanırız. Gelin dört kitabı, kendilerine indirilen peygamberlerle birlikte hatırlayalım.</p><p><strong>Tevrat</strong> Hz. Musa’ya, <strong>Zebur</strong> Hz. Davud’a, <strong>İncil</strong> Hz. İsa’ya, <strong>Kur’an</strong> ise son peygamber Hz. Muhammed’e indirildi.</p><p>Peki, vahiy denince bu dört kitabı sayıp bitirebilir miyiz? A‘lâ suresinin sonunda Hz. İbrahim’in ve Hz. Musa’nın <strong>sahifelerinden</strong> de söz edilir. Çocukken öğrendiğimiz “suhuf” kelimesi işte bu sahifeler demektir.</p><p>Bizim bugün okuyup hayatımıza rehber edindiğimiz son kitap Kur’an’dır. Onu açtığımızda bir de şu soruyla okuyalım. Bu ayet bugün benden ne istiyor?</p><blockquote><b>ÖRNEK</b>Evde Kur’an okuduk. Öğleden sonra kardeşlerimizle miras konuşacağız. Sabah okuduğumuz adalet emri, öğleden sonra kendi payımız konuşulurken de aklımıza geliyor mu?</blockquote><p class="cite">Âl-i İmrân 3/3 · Nisâ 4/163 · Mâide 5/44–48 · A‘lâ 87/18–19</p></article><article id="m4"><h3><span>04</span>Peygamberlere iman</h3><div class="mark">↳ İsimlerini bilmediklerimiz · Hz. Yusuf · Affetmek</div><p>Kardeşlerim, size bir soru sorayım. <strong>Adını hiç duymadığımız bir peygambere de iman ediyor muyuz?</strong> Evet, ediyoruz. Çünkü Rabbimiz Nisâ suresinin 164. ayetinde Peygamberimize bazı elçilerin kıssalarını anlattığını, bazılarını ise anlatmadığını bildiriyor.</p><p>İşte bu yüzden Hz. Âdem’den son peygamber Hz. Muhammed’e kadar Allah’ın gönderdiği bütün peygamberlerin hak olduğuna inanırız. Hz. Musa’yı da Hz. İsa’yı da tasdik ederiz. Birini kabul edip diğerini reddetmeyiz.</p><p>Peygamberlerin ortak çağrısı, yalnız Allah’a kulluk etmektir. Onların hayatlarında bunu nasıl yaşayacağımızı da görürüz. Mesela Hz. Yusuf’u düşünelim. Bir zamanlar onu kuyuya atan kardeşleri, yıllar sonra karşısında mahcup bir hâlde duruyorlar. Artık güçlü olan Hz. Yusuf. O ise onları kınamayacağını söylüyor ve Allah’tan onlar için bağışlanma diliyor.</p><blockquote><b>ÖRNEK</b>Bir kardeşimiz aile içinde bize haksızlık etti. Aradan yıllar geçti. Bir gün kapımızı çalıp “Ben yanlış yaptım” dedi. Tam da eski defterleri açacakken Hz. Yusuf’un o günkü tavrını hatırlayabilir miyiz?</blockquote><p class="cite">Bakara 2/285 · Nisâ 4/163–164 · Nahl 16/36 · Ahzâb 33/40 · Yûsuf 12/15, 91–92</p></article><article id="m5"><h3><span>05</span>Ahirete iman</h3><div class="mark">↳ Diriliş · Hesap · Zerre · Eski defter</div><p>Ahirete iman, öldükten sonra Allah’ın bizi yeniden dirilteceğine, huzurunda toplanacağımıza, yaptıklarımızdan hesaba çekileceğimize, cennetin ve cehennemin hak olduğuna inanmaktır.</p><p>İlmihalde karşılaştığımız üç kelimeyi hatırlayalım. <strong>Ba‘s</strong> öldükten sonra dirilmek, <strong>haşir</strong> hesap için bir araya toplanmak, <strong>mizan</strong> ise amellerin tartılacağı terazidir.</p><p>Zilzâl suresinin son iki ayetinde hem hayır hem şer için aynı ölçü geçiyor. <strong>Zerre ağırlığı.</strong> Bazen yaptığımız küçük bir iyilik için “Ne yaptım ki?” diyoruz. Bazen de birini incitince “Bir söz söyledik, ne olacak?” diyoruz. İki cümlemizi de o ayetlerin ışığında bir daha düşünelim.</p><blockquote><b>ÖRNEK</b>Eski bir defteri açtınız. Yıllar önce bir arkadaşınızdan borç aldığınızı gördünüz. Belki o unutmuştur. Telefonu elinize alıp “Sana bir borcum vardı, ödemek istiyorum” diyebilir misiniz?</blockquote><p class="cite">Hac 22/7 · Kehf 18/47–49 · Enbiyâ 21/47 · Zilzâl 99/7–8</p></article><article id="m6"><h3><span>06</span>Kadere iman</h3><div class="mark">↳ Kader ve kaza · İrade · Tohum</div><p>Hayrıyla şerriyle kadere iman ederiz. İlmihalimizde <strong>kader</strong>, Allah’ın her şeyi ezelden bilip bir ölçüye göre takdir etmesi, <strong>kaza</strong> ise takdir ettiği şeylerin vakti gelince gerçekleşmesi diye anlatılır.</p><p>Peki, insan neyin hesabını verecek? Nerede doğacağımızı, annemizi, babamızı biz seçmedik. Ama dilimize bir yalan geldiğinde doğruyu söylemeyi seçebiliriz. Allah bize sınırlı bir seçme gücü vermiştir. Buna <strong>cüz’î irade</strong> deriz. Kendi tercihimizle işlediğimiz bir haksızlığı kadere yükleyemeyiz.</p><p>Tekvîr suresinin son iki ayetini birlikte düşünelim. Önce insanın doğru yolu istemesinden söz edilir. Ardından bizim dilememizin de âlemlerin Rabbi olan Allah’ın dilemesine bağlı olduğu bildirilir. Hem sorumluluğumuzu bilir hem de Rabbimize güveniriz.</p><blockquote><b>ÖRNEK</b>Çiftçi tarlasını sürer, tohumu eker, imkânı varsa sular. Yağmuru yağdıramaz. Şimdi kendimize soralım. Benim bugün ekmem gereken tohum ne? Sonucu Allah’a bırakmadan önce üzerime düşeni yaptım mı?</blockquote><p class="cite">Kamer 54/49 · İnsan 76/3 · Tekvîr 81/28–29 · Bakara 2/286</p></article></section><section id="s1"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 2 — 7</small><h2>İslam’ın 5 şartı</h2><p>Kalbimizle neye inandığımızı konuştuk. Şimdi o imanın dilimize, vaktimize, soframıza ve malımıza nasıl yansıdığına bakalım.</p><article id="m7"><h3><span>07</span>Kelime-i şehadet getirmek</h3><div class="mark">↳ Kime kulluk ediyorum?</div><p>Allah’tan başka ilah olmadığına, Hz. Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederiz. Dilimizle verdiğimiz bu söz, tercihlerimize yön verir.</p><blockquote><b>ÖRNEK</b>Bir arkadaşımız bizden yalan söylememizi istedi. “Seni severim ama buna şahitlik edemem” diyebilmek, kimin rızasını öncelediğimizi gösterir.</blockquote></article><article id="m8"><h3><span>08</span>Namaz kılmak</h3><div class="mark">↳ Takvim</div><p>Beş vakit namazla günün belli zamanlarında Rabbimizin huzuruna çıkarız. Vakit girince elimizdeki işe bir sınır koymayı öğreniriz.</p><blockquote><b>ÖRNEK</b>Yarın yolculuğumuz var. Bileti aldık, eşyayı hazırladık, nerede yemek yiyeceğimizi düşündük. Bir de “Namaz vakti nerede olacağız?” diye soralım.</blockquote></article><article id="m9"><h3><span>09</span>Oruç tutmak</h3><div class="mark">↳ Bir bardak su</div><p>Ramazan orucunda niyet ederek imsakla güneşin batışı arasında yemekten, içmekten ve orucu bozan diğer davranışlardan uzak dururuz. Bu sabrı dilimize de taşıyalım.</p><blockquote><b>ÖRNEK</b>İftara beş dakika kala önümüzdeki suya elimizi uzatmıyoruz. Peki o sırada sofrayı hazırlayan birine öfkelenince ağzımızdan çıkacak sözü de beş saniye tutabilir miyiz?</blockquote></article><article id="m10"><h3><span>10</span>Zekât vermek</h3><div class="mark">↳ Hesap günü</div><p>Gerekli şartları taşıyan Müslüman, zekâta tabi malından belirli bir payı hak sahiplerine verir. Zekâtı hesaplarken malın türünü ve ilgili şartları öğreniriz.</p><blockquote><b>ÖRNEK</b>Dükkânda yıl sonunda hangi maldan kaç tane kaldığını sayıyoruz. Aynı titizlikle zekât hesabımızı yapıyor muyuz? Bir gün belirleyelim, bilmediğimiz kısmı ehline soralım.</blockquote></article><article id="m11"><h3><span>11</span>Hacca gitmek</h3><div class="mark">↳ İhram</div><p>Gücü yeten Müslümana ömründe bir defa hac farzdır. Belirli zamanda, belirli yerlerde yapılan bu ibadet bize kulluğumuzu ve birbirimize karşı sorumluluğumuzu hatırlatır.</p><blockquote><b>ÖRNEK</b>Arafat’ta yan yana dua eden iki insan düşünün. Biri işveren, biri çalışan. İkisi de ellerini açmış aynı Rabden af diliyor. Memlekete dönünce birbirlerine nasıl davranmalı?</blockquote></article></section><section id="s2"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 3 — 7</small><h2>Abdestin 4 farzı</h2><p>Şimdi namaza hazırlanalım. Musluğun başında yaptığımız hareketleri gözümüzün önüne getirelim. Hanefî ilmihalinde abdestin dört farzını sayacağız.</p><article id="m12"><h3><span>12</span>Yüzü yıkamak</h3><div class="mark">↳ Yüzün sınırı</div><p>Yüzün normal saç bitiminden çenenin alt sınırına, iki kulak arasına kadar olan kısmını yıkarız. Yıkamada suyun deri üzerinde akması gerekir.</p><blockquote><b>ÖRNEK</b>Sabah acelemiz var. İki elimizi ıslatıp yanağımıza sürüverdik. Suyla yüzü yıkamakla nemli elle yüzü silmek arasındaki farkı burada hatırlayalım.</blockquote></article><article id="m13"><h3><span>13</span>Kolları dirseklerle birlikte yıkamak</h3><div class="mark">↳ Dar kol</div><p>Ellerden başlayarak iki kolumuzu dirsekler de dâhil olacak şekilde yıkarız. Suyun ulaşmasına engel olan bir şey varsa gideririz.</p><blockquote><b>ÖRNEK</b>Kışın kalın kazağın kolunu sıyırdık, tam dirsekte sıkıştı. Kumaşı biraz daha yukarı çekelim ki dirseğin arkasına da su ulaşsın.</blockquote></article><article id="m14"><h3><span>14</span>Başın en az dörtte birini mesh etmek</h3><div class="mark">↳ Islak el</div><p>Hanefî mezhebinde başın en az dörtte birini ıslak elle mesh etmek farzdır. Burada yıkama ile mesh arasındaki farkı görürüz.</p><blockquote><b>ÖRNEK</b>Cemaate elimizle tarif edelim. Yüzü yıkarken su akıyor. Başa gelince ıslak elimizi başımızın üzerine sürüyoruz. İki hareket arasındaki fark bu kadar açık.</blockquote></article><article id="m15"><h3><span>15</span>Ayakları topuklarla birlikte yıkamak</h3><div class="mark">↳ Kuru kalan yer</div><p>Çıplak ayaklarımızı iki yandaki ayak bileği kemikleri de dâhil olmak üzere yıkarız. Topuklara ve parmak aralarına suyu ulaştırırız.</p><blockquote><b>ÖRNEK</b>Ayağımızın üstünden su akıp giderken arka taraf kuru kalabilir. Bir an durup topuğu ve parmak aralarını da yıkayalım. Bunu musluğu sonuna kadar açmadan da yapabiliriz.</blockquote></article></section><section id="s3"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 4 — 7</small><h2>Guslün 3 farzı</h2><p>Gusül gerektiğinde Hanefî mezhebine göre üç yeri hatırımızda tutalım. Ağız, burun ve bütün beden.</p><article id="m16"><h3><span>16</span>Ağzı yıkamak</h3><div class="mark">↳ Ağız içi</div><p>Ağzımıza su alıp içini yıkarız. Gusülde ağız içinin de yıkanması gerektiğini aklımızda tutalım.</p><blockquote><b>ÖRNEK</b>Duşun altında başımızdan su akıyor. Dudaklarımız ıslandı ama ağzımıza su almadık. İşte o sırada bir avuç su alıp ağzımızı çalkalamayı hatırlayalım.</blockquote></article><article id="m17"><h3><span>17</span>Burnu yıkamak</h3><div class="mark">↳ Burun içi</div><p>Suyu burnumuzun içine, yumuşak kısmına ulaştırarak yıkarız. Kendimize zarar verecek kadar zorlamayız.</p><blockquote><b>ÖRNEK</b>Yüzümüzü yıkadığımızda burnumuzun dışı da ıslanır. Gusülde ayrıca avucumuza su alır, dikkatlice burnumuzun içine ulaştırırız.</blockquote></article><article id="m18"><h3><span>18</span>Bütün bedeni yıkamak</h3><div class="mark">↳ Yüzük altı</div><p>Saç dipleri ve bedenimizin dış yüzeyinde kuru yer kalmayacak şekilde suyu ulaştırırız. Suyun geçişini engelleyen tabakaları gideririz.</p><blockquote><b>ÖRNEK</b>Parmağımızdaki yüzük çok darsa altına su gitmeyebilir. Yüzüğü oynatır, gerekiyorsa çıkarırız. Bir kere güzelce yıkadıktan sonra vesveseye kapılıp başa dönmeyiz.</blockquote></article></section><section id="s4"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 5 — 7</small><h2>Teyemmümün 2 farzı</h2><p>Peki su yoksa yahut kullanmak gerçekten zarar verecekse ne yapacağız? Mâide suresinin 6. ayeti bu durumda bize teyemmüm kolaylığını bildirir.</p><article id="m19"><h3><span>19</span>Niyet etmek</h3><div class="mark">↳ Yolculuk</div><p>Suya ulaşamadığımızda veya hastalık gibi geçerli bir sebeple suyu kullanamadığımızda namaz kılabilmek için teyemmüme kalben niyet ederiz.</p><blockquote><b>ÖRNEK</b>Yolculukta su aradık, bulamadık. Yanımızda yalnızca içmemize yetecek kadar su var. O suyu içmek için ayırır, namaz için teyemmüme niyet ederiz.</blockquote></article><article id="m20"><h3><span>20</span>Yüzü ve kolları mesh etmek</h3><div class="mark">↳ İki temas</div><p>İki elimizi temiz toprağa veya toprak cinsinden temiz bir yüzeye hafifçe vurup yüzümüzün tamamını mesh ederiz. İkinci defa ellerimizi vurup iki kolumuzu dirseklerle birlikte mesh ederiz.</p><blockquote><b>ÖRNEK</b>Şimdi hareketi tarif edelim. İlk temasta yüzümüzü mesh ediyoruz. İkinci temasta sol elimizle sağ kolumuzu, sağ elimizle sol kolumuzu dirsekler dâhil sıvazlıyoruz. İki teması tek farz başlığında saydık.</blockquote></article></section><section id="s5"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 6 — 7</small><h2>Namazın dışındaki 6 şart</h2><p>Şimdiye kadar yirmi madde saydık. Geriye namazın on iki farzı kaldı. Altısı namaza hazırlık, altısı namazın içinde. İş yerinde namaz kılacak bir kardeşimizin yanına gidelim.</p><article id="m21"><h3><span>21</span>Hadesten taharet</h3><div class="mark">↳ Abdestim var mı?</div><p>Namaza engel olan hükmî kirlilikten arınırız. Durumumuza göre abdest veya gusül alırız. Geçerli mazeret varsa teyemmüm ederiz.</p><blockquote><b>ÖRNEK</b>Kardeşimiz sabah abdest almıştı, öğleye doğru abdesti bozuldu. Gömleği tertemiz. Namaz için şimdi yapacağı iş yeniden abdest almaktır.</blockquote></article><article id="m22"><h3><span>22</span>Necasetten taharet</h3><div class="mark">↳ Elbisem ve yerim temiz mi?</div><p>Bedenimizi, elbisemizi ve namaz kılacağımız yeri namaza engel olan maddi pisliklerden temizleriz.</p><blockquote><b>ÖRNEK</b>Bu defa abdesti var ama elbisesine idrar bulaştığını gördü. Bulaşan yeri temizler. Burada giderdiği şey maddi pisliktir. İki taharetin farkını böyle hatırlayalım.</blockquote></article><article id="m23"><h3><span>23</span>Setr-i avret</h3><div class="mark">↳ Örtünme</div><p>Namazda dinimizin örtülmesini istediği yerleri örteriz. Bu örtünmeyi namaz boyunca koruruz.</p><blockquote><b>ÖRNEK</b>Ayakta gömleğimiz yeterince uzun görünebilir. Rükû ve secdede de belimizi örtecek mi? Namaza başlamadan kıyafetimizi ona göre düzeltelim.</blockquote></article><article id="m24"><h3><span>24</span>İstikbâl-i kıble</h3><div class="mark">↳ Yönüm neresi?</div><p>Namaz kılarken yüzümüzü Kâbe yönüne çeviririz. Bilmediğimiz bir yerde kıbleyi öğrenmek için elimizden geleni yaparız.</p><blockquote><b>ÖRNEK</b>Yeni bir iş yerine geldik. Seccadeyi odanın duvarına paralel serivermek yerine orada namaz kılan birine kıbleyi soralım.</blockquote></article><article id="m25"><h3><span>25</span>Vakit</h3><div class="mark">↳ Vakti girdi mi?</div><p>Her farz namazın belli bir vakti vardır. Vaktinde kılacağımız namaz için önce o vaktin girmesini bekleriz.</p><blockquote><b>ÖRNEK</b>Toplantı erken başlayacak diye öğle namazını vakti girmeden kılamayız. Takvime bakıp toplantı arasında uygun bir zaman ayırabiliriz.</blockquote></article><article id="m26"><h3><span>26</span>Niyet</h3><div class="mark">↳ Hangi namaz?</div><p>Kalbimizle Allah rızası için hangi namazı kılacağımızı belirleriz. Niyeti dille söylemek şart değildir.</p><blockquote><b>ÖRNEK</b>Kardeşimiz öğlen abdest aldı, kıbleye döndü. Öğle namazının farzını kılmak üzere durduğunu biliyor. Kalbindeki bu yöneliş niyettir.</blockquote></article></section><section id="s6"><small>VAAZ DEFTERİ &nbsp; / &nbsp; 7 — 7</small><h2>Namazın içindeki 6 farz</h2><p>Hazırlık tamam. Şimdi aynı kardeşimizle birlikte namazın içine girelim. Tekbirden son oturuşa kadar altı durağımız var.</p><article id="m27"><h3><span>27</span>İftitah tekbiri</h3><div class="mark">↳ Allahu ekber</div><p>Namaza “Allahu ekber” diyerek başlarız. Allah’ın her şeyden büyük olduğunu dile getiririz.</p><blockquote><b>ÖRNEK</b>Az önce dükkânda bir alacak meselesi konuşuyorduk. Zihnimiz yine oraya giderse tekbirin anlamını hatırlayalım. Şu anda kimin huzurundayım?</blockquote></article><article id="m28"><h3><span>28</span>Kıyam</h3><div class="mark">↳ Ayakta durmak</div><p>Gücü yeten kişi farz namazda ayakta durur. Ayakta durmaya gücü yetmeyen kimse ise dinimizin tanıdığı kolaylıktan yararlanır.</p><blockquote><b>ÖRNEK</b>Yanımızdaki yaşlı amcamız oturarak namaz kılıyor olabilir. Onun rahatsızlığını bilemeyiz. Biz ayakta durabildiğimiz için Rabbimize şükredelim.</blockquote></article><article id="m29"><h3><span>29</span>Kıraat</h3><div class="mark">↳ Kur’an okumak</div><p>Namazda Kur’an’dan okumaya kıraat denir. Okuduğumuz ayetlerin anlamını öğrenmek, namazda ne söylediğimizi fark etmemize yardım eder.</p><blockquote><b>ÖRNEK</b>Tek başımıza namaz kılarken Fâtiha’yı okuyoruz. Her gün Rabbimizden bizi doğru yola iletmesini istiyoruz. Namazdan sonra önümüze iki yol çıkınca bu duayı hatırlayalım.</blockquote></article><article id="m30"><h3><span>30</span>Rükû</h3><div class="mark">↳ Eğilmek</div><p>Rükû, ayaktayken Allah’ın huzurunda eğilmektir. Rükûa varınca acele etmeden bedenimizin yerleşmesine dikkat edelim.</p><blockquote><b>ÖRNEK</b>Biraz önce iş yerinde son sözü söyleyen müdür de yanında çalışan genç de aynı safta eğiliyor. İnsan bu manzarayı düşününce büyüklük taslamaktan utanıyor.</blockquote></article><article id="m31"><h3><span>31</span>Secde</h3><div class="mark">↳ Alnımız yerde</div><p>Her rekâtta iki secde ederiz. Alnımızı ve burnumuzu yere koyarız. İki secde arasında doğrulup otururuz.</p><blockquote><b>ÖRNEK</b>Bir tartışmada “Ben ondan niye özür dileyecekmişim?” dedik. Şimdi alnımız yerde. Namazdan kalkınca o kardeşimizi arayıp gönlünü alabilir miyiz?</blockquote></article><article id="m32"><h3><span>32</span>Ka‘de-i ahîre</h3><div class="mark">↳ Son oturuş</div><p>Namazın sonunda Tahiyyat okuyacak kadar oturmaya ka‘de-i ahîre denir. İki rekâtlı namazda ikinci, dört rekâtlı namazda dördüncü rekâtın sonundaki oturuştur.</p><blockquote><b>ÖRNEK</b>Sabah namazının farzını düşünelim. İkinci rekâtın iki secdesini yaptık ve oturduk. İşte o oturuşla otuz ikinci maddeye geldik. Birazdan selam verip tekrar insanların arasına döneceğiz.</blockquote></article></section><section id="dua"><small>KAPANIŞ &nbsp; / &nbsp; İLK SORUYA DÖN</small><h2>Şimdi o yüz lirayı düşünelim</h2>
@@ -58,18 +104,21 @@ function syncTheme(){
  const label=dark?'Açık':'Koyu';
  el('themeText').textContent=label;
  el('theme').setAttribute('aria-label',label+' temaya geç');
- document.querySelector('meta[name="theme-color"]').content=dark?'#102e29':'#163f37';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#101513':'#163f37';
 }
 syncTheme();
 el('theme').onclick=()=>{
+ const anchor=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('p,blockquote,h2,h3,.mark');
+ const before=anchor?.getBoundingClientRect().top;
  const dark=document.documentElement.classList.toggle('dark');
+ if(anchor){scrollBy(0,anchor.getBoundingClientRect().top-before);y=scrollY}
  syncTheme();
  try{localStorage.setItem('vp-tablet-32-theme',dark?'dark':'light')}catch{}
 };
 let size=parseFloat(getComputedStyle(body).fontSize),running=false,frame,prev,y,speed=1;
 function stop(){running=false;cancelAnimationFrame(frame);body.classList.remove('run');el('runTop').textContent='▶';el('go').textContent='▶ Akıt'}
 function step(t){if(!running)return;y+=Math.min(t-prev,70)*speed*size*.00062;prev=t;scrollTo(0,y);if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)stop();else frame=requestAnimationFrame(step)}
-function toggle(){if(running)return stop();prev=performance.now();y=scrollY;running=true;body.classList.add('run');el('runTop').textContent='Ⅱ';el('go').textContent='Ⅱ Dur';frame=requestAnimationFrame(step)}
+function toggle(){if(body.classList.contains('editing'))setEditing(false);if(running)return stop();prev=performance.now();y=scrollY;running=true;body.classList.add('run');el('runTop').textContent='Ⅱ';el('go').textContent='Ⅱ Dur';frame=requestAnimationFrame(step)}
 el('go').onclick=el('runTop').onclick=toggle;el('stop').onclick=stop;el('speed').onclick=()=>{speed=speed>=1.5 ? 0.5 : speed+0.25;el('speed').textContent=speed+'×'};
 el('jump').onchange=e=>{stop();el(e.target.value).scrollIntoView()};
 for(const [id,d] of [['minus',-2],['plus',2]])el(id).onclick=()=>{stop();size=Math.max(18,Math.min(48,size+d));body.style.setProperty('--size',size+'px')};
@@ -78,6 +127,122 @@ el('cue').onchange=el('ex').onchange=mode;
 addEventListener('scroll',()=>{let curr=sections.filter(x=>x.getBoundingClientRect().top<120).pop();if(curr)el('jump').value=curr.id;el('progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'},{passive:true});
 addEventListener('wheel',stop,{passive:true});addEventListener('touchmove',stop,{passive:true});
 document.querySelector('main').addEventListener('click',e=>{if(running&&!e.target.closest('button,a,input,label'))stop()});
-addEventListener('keydown',e=>{if(e.target.closest('button,select,a,input'))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='Escape')stop()});
+addEventListener('keydown',e=>{if(el('paper').open||e.target.closest('button,select,a,input,textarea'))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='Escape')stop()});
+const editBtn=el('editMode'),paper=el('paper'),pieces=[],history32=[];
+const prompt32='Yazmak, not eklemek veya silmek için metne dokun.';
+let selected,prior,initial;
+function setEditing(on){
+ stop();
+ body.classList.toggle('editing',on);
+ el('editBar').hidden=!on;
+ el('editHelp').textContent=prompt32;
+ editBtn.setAttribute('aria-pressed',String(on));
+ editBtn.setAttribute('aria-label',on?'Düzenlemeyi bitir':'Düzenle');
+ el('editText').textContent=on?'Bitti':'Düzenle';
+ for(const item of pieces){
+  for(const node of [item.node,item.note]){
+   if(on){node.tabIndex=0;node.setAttribute('role','button')}
+   else{node.removeAttribute('tabindex');node.removeAttribute('role')}
+  }
+ }
+}
+editBtn.onclick=()=>setEditing(el('editBar').hidden);
+el('finishEdit').onclick=()=>setEditing(false);
+function paint(item,state){
+ const {node,original,label,note}=item;
+ node.replaceChildren(...original.map(x=>x.cloneNode(true)));
+ const revised=typeof state.text==='string' && state.text!==item.text;
+ if(revised){
+  node.replaceChildren();
+  if(label)node.append(label.cloneNode(true));
+  node.append(document.createTextNode(state.text));
+ }
+ node.classList.toggle('revised',revised);
+ node.classList.toggle('omitted',!!state.hidden);
+ note.textContent=state.note||'';
+ note.hidden=!state.note;
+ item.state=state;
+}
+function persist(item,state,expected){
+ try{
+  const current=localStorage.getItem(item.key);
+  if(current!==expected)throw new Error('Bu parça başka sekmede değişmiş. Metnini kopyalayıp sayfayı yenile.');
+  const raw=Object.keys(state).length?JSON.stringify(state):null;
+  if(raw===null)localStorage.removeItem(item.key);else localStorage.setItem(item.key,raw);
+  item.raw=raw;
+  paint(item,state);
+  return true;
+ }catch(err){
+  (paper.open?el('message'):el('editHelp')).textContent=err.message.startsWith('Bu parça')?err.message:'Kaydedilemedi. Tarayıcı depolamasını kontrol et.';
+  return false;
+ }
+}
+function openEdit(item){
+ if(el('editBar').hidden)return;
+ selected=item;prior=item.raw;
+ el('words').value=item.state.text??item.text;
+ el('personalNote').value=item.state.note||'';
+ el('message').textContent=item.state.hidden?'Bu parça gizli. Kaydet ile tekrar göster.':'';
+ el('removeEdit').textContent=item.state.hidden?'Geri getir':'Sil';
+ initial=[el('words').value,el('personalNote').value];
+ paper.showModal();
+}
+function savePiece(state){
+ const entry={item:selected,state:selected.state};
+ if(!persist(selected,state,prior))return;
+ history32.push({...entry,after:selected.raw});
+ el('undoEdit').disabled=false;
+ paper.close();
+ el('editHelp').textContent=state.hidden?'Okumadan kaldırıldı. Geri alabilirsin.':'Bu cihazda kaydedildi. Başka bir metne dokunabilirsin.';
+}
+el('saveEdit').onclick=()=>{
+ const text=el('words').value.trim(),note=el('personalNote').value.trim();
+ const state={};
+ if(!text)state.hidden=true;
+ else if(text!==selected.text)state.text=text;
+ if(note)state.note=note;
+ savePiece(state);
+};
+el('removeEdit').onclick=()=>{
+ const state={...selected.state};
+ if(state.hidden)delete state.hidden;else state.hidden=true;
+ const note=el('personalNote').value.trim();
+ if(note)state.note=note;else delete state.note;
+ const text=el('words').value.trim();
+ if(text && text!==selected.text)state.text=text;
+ savePiece(state);
+};
+el('restoreEdit').onclick=()=>{el('words').value=selected.text;el('message').textContent='Orijinal metin hazır. Uygulamak için Kaydet’e dokun.'};
+el('cancelEdit').onclick=()=>paper.close();
+paper.addEventListener('cancel',e=>{
+ if(el('words').value!==initial[0]||el('personalNote').value!==initial[1]){
+  e.preventDefault();el('message').textContent='Değişiklikler için Kaydet veya Vazgeç seç.';
+ }
+});
+el('undoEdit').onclick=()=>{
+ const entry=history32[history32.length-1];
+ if(!entry||!persist(entry.item,entry.state,entry.after))return;
+ history32.pop();el('undoEdit').disabled=!history32.length;el('editHelp').textContent='Son değişiklik geri alındı.';
+};
+for(const node of document.querySelectorAll('section > p:not(.cite),article > p:not(.cite),main blockquote,main .mark')){
+ const label=node.querySelector('b'),text=node.textContent.slice(label?.textContent.length||0).trim();
+ let hash=2166136261;
+ for(const ch of text)hash=Math.imul(hash^ch.codePointAt(0),16777619);
+ const key='vp-tablet-32-part:'+node.parentElement.id+':'+(hash>>>0).toString(36);
+ const note=document.createElement('aside');note.className='personal piece';node.after(note);
+ const item={node,note,key,text,label,original:[...node.childNodes],raw:null};
+ pieces.push(item);
+ node.classList.add('piece');
+ let state={};
+ try{item.raw=localStorage.getItem(key);state=JSON.parse(item.raw)||{}}catch{}
+ paint(item,state);
+ for(const element of [node,note]){
+  element.onclick=()=>openEdit(item);
+  element.onkeydown=e=>{
+   if(!el('editBar').hidden && (e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openEdit(item)}
+  };
+ }
+}
+
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
